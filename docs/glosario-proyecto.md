@@ -23,6 +23,17 @@ construye una frase.
 **Por qué importa acá:** permite relacionar la secuencia generada con la
 interpretación de una sola nota.
 
+## Tónica
+**Definición:** la nota principal que funciona como centro de una escala.
+**Por qué importa acá:** en el prototipo inicial, la nota disparadora determina
+la tónica de la escala seleccionada.
+
+## Modo jónico y modo eólico
+**Definición:** nombres musicales para las escalas mayor y menor natural,
+respectivamente.
+**Por qué importa acá:** son las dos opciones del selector armónico de la
+primera validación.
+
 ## Contexto armónico
 **Definición:** el marco musical activo, como una escala o modo y, si se
 decide, una progresión de acordes.

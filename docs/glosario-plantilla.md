@@ -20,11 +20,18 @@ Antes de marcar los ítems de la Fase 3, responder:
 
 | Pregunta | Sí / No |
 |---|---|
-| ¿Tiene UI componible (web, mobile, design system)? | |
-| ¿Expone una red (API, endpoints, auth remota)? | |
-| ¿Maneja datos sensibles (aunque no tenga red)? | |
-| ¿Es backend-only / script / CLI sin interfaz visual? | |
-| ¿Corre offline / embebido, sin servicios externos? | |
+| ¿Tiene UI componible (web, mobile, design system)? | No |
+| ¿Expone una red (API, endpoints, auth remota)? | No |
+| ¿Maneja datos sensibles (aunque no tenga red)? | No |
+| ¿Es backend-only / script / CLI sin interfaz visual? | No |
+| ¿Corre offline / embebido, sin servicios externos? | Sí |
+
+El prototipo es una aplicación de escritorio local con una interfaz mínima,
+sin servicios de red ni datos sensibles. La futura integración como plugin
+también será local. La sección de UI componible no aplica: no hay una UI web,
+móvil ni un sistema de componentes reutilizables de ese tipo. La auditoría se
+centra en dependencias, permisos y acceso local a dispositivos; no aplica el
+checklist OWASP de una superficie de red.
 
 Esta tabla decide qué secciones de la Fase 3 se activan y cuáles se omiten
 explícitamente (con su motivo anotado en `docs/decisiones.md`).

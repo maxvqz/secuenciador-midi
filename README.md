@@ -52,3 +52,31 @@ No incluye lógica de ningún proyecto particular. Los ejemplos de patrones de
 arquitectura o frontend (ej. hexagonal, Atomic Design) que se mencionan en
 `glosario-plantilla.md` son ilustrativos — cada proyecto fija los suyos en la
 Fase 3, según corresponda.
+
+## Prototipo de audio — Historia 1
+
+Requiere Windows 10, CMake, Ninja y MinGW-w64/GCC. Desde PowerShell, ejecuta:
+
+```powershell
+.\ejecutar.cmd
+```
+
+La ventana incluye un selector de escala, control de 40–240 BPM y piano-roll
+con playhead en tiempo real. Mantener A-W-S-E-D-F-T-G-Y-H-U-J-K dispara la
+frase desde Do4 hasta Do5; 1/2 también cambia la escala y Esc cierra el
+prototipo. Al soltar la nota termina el ciclo actual. El sonido se genera con
+un sintetizador seno interno y se reproduce mediante WASAPI. En el piano-roll,
+el cuerpo de cada nota mueve pitch/tiempo y el asa rayada derecha ajusta la
+duración. «Nueva semilla» renueva la base y las secuencias de todas las teclas;
+«Deshacer» revierte regeneraciones y ediciones manuales. No requiere JUCE, un
+DAW ni puertos MIDI externos.
+
+## Validación de C++
+
+`cppcheck` y `clang-format` son herramientas de desarrollo, no dependencias
+del ejecutable. Desde PowerShell, en la raíz del repositorio:
+
+```powershell
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --std=c++17 --platform=win64 --suppress=missingIncludeSystem --suppress=normalCheckLevelMaxBranches src
+clang-format --dry-run --Werror src\main.cpp src\app\standalone_player.cpp src\app\standalone_player.hpp src\audio\wasapi_output.cpp src\audio\wasapi_output.hpp src\core\phrase_generator.cpp src\core\phrase_generator.hpp src\ui\win32_sequencer_window.cpp src\ui\win32_sequencer_window.hpp
+```
